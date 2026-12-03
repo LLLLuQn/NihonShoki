@@ -1,0 +1,2 @@
+# NihonShoki
+AI-Assisted Assigenment
