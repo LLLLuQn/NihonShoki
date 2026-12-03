@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#234f4c">
+  <meta name="description" content="An eight-task interactive game about the making of the Nihon Shoki, with a two-phase journey inside the chronicle.">
+  <title>日本書紀 | Court Chronicle</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game-v5.css">
+  <link rel="stylesheet" href="illustrated-court.css?v=20">
+  <link rel="stylesheet" href="court-ceremony.css?v=21">
+  <link rel="stylesheet" href="lineage-desk.css?v=22">
+  <link rel="stylesheet" href="early-desks.css?v=23">
+  <link rel="stylesheet" href="gold-lineage-shelves.css?v=25">
+  <link rel="stylesheet" href="chronology-desk.css?v=26">
+  <link rel="stylesheet" href="readability-v26.css">
+  <link rel="stylesheet" href="court-refinements-v27.css">
+  <script src="game-audio.js?v=30" defer></script>
+  <script src="scroll-realm.js?v=18" defer></script>
+  <script src="court-ceremony.js?v=29" defer></script>
+  <script src="ink-gestures.js?v=29" defer></script>
+  <script src="early-desks.js?v=29" defer></script>
+  <script src="archive-shelf-targets.js?v=26" defer></script>
+  <script src="chronology-desk.js?v=29" defer></script>
+  <script src="game-v5.js?v=29" defer></script>
+  <link rel="preload" as="image" href="assets/opening-sky.png">
+  <link rel="stylesheet" href="opening-cinematic.css?v=28">
+  <link rel="stylesheet" href="refinements-v29.css">
+  <script src="opening-cinematic.js?v=30" defer></script>
+</head>
+<body>
+  <section id="opening-cinematic" role="dialog" aria-modal="true" aria-label="Opening cinematic">
+    <div class="opening-viewport" aria-hidden="true"><img class="opening-sky" src="assets/opening-sky.png" alt=""></div>
+    <div class="opening-gate"><p>Loading the original artwork…</p><button id="opening-start" class="menu-button primary-menu" disabled>Loading…</button></div>
+    <div class="opening-controls"><button id="opening-sound" aria-pressed="true">Sound on</button><button id="opening-skip">Skip opening</button></div>
+  </section>
+  <main class="game" id="game">
+    <button class="game-menu-toggle" id="game-menu-toggle" aria-label="Open game menu" aria-haspopup="dialog" aria-controls="game-menu"><span></span><span></span><span></span></button>
+    <section class="screen title-screen active" id="title-screen" aria-labelledby="game-title">
+      <div class="title-bg" aria-hidden="true"></div>
+      <img class="title-figures" src="assets/court-figures.webp" alt="">
+      <div class="title-vignette" aria-hidden="true"></div>
+      <div class="title-panel">
+        <p class="eyebrow">AN INTERACTIVE COURT HISTORY</p>
+        <h1 id="game-title"><img src="assets/nihon-shoki-ink.webp" alt="日本書紀"><span>NIHON SHOKI</span></h1>
+        <p class="title-sub">Record. Compile. Present.</p>
+        <nav class="main-menu" aria-label="Main menu">
+          <button class="menu-button primary-menu" id="new-game">New Game</button>
+          <button class="menu-button" id="continue-game">Continue</button>
+          <button class="menu-button" id="open-sources">Sources & Controls</button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="screen mode-screen" id="mode-screen" aria-labelledby="mode-title">
+      <div class="screen-bg palace-dim" aria-hidden="true"></div>
+      <header class="screen-header">
+        <button class="icon-button" data-action="home">MENU</button>
+        <div><p class="eyebrow">NEW GAME</p><h2 id="mode-title">Choose a game mode</h2></div>
+        <span class="chapter-count">681—720</span>
+      </header>
+      <div class="mode-grid">
+        <article class="mode-card full-mode-card">
+          <span class="mode-date">681 → 714 → 720</span>
+          <h3>Complete Chronicle</h3>
+          <p>Play all eight tasks in sequence, including Task 7’s two-phase journey. Each role passes its completed materials to the next compilation stage.</p>
+          <button class="game-button" id="start-full">Start full mode</button>
+        </article>
+        <article class="mode-card role-mode-card">
+          <span class="mode-date">3 HISTORICAL ROLES</span>
+          <h3>Role Mode</h3>
+          <p>Choose any one role. The game supplies the necessary earlier materials and you play that role’s three tasks.</p>
+          <button class="game-button" id="start-role-mode">Choose a role</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen role-screen" id="role-screen" aria-labelledby="role-title">
+      <div class="screen-bg palace-dim" aria-hidden="true"></div>
+      <header class="screen-header">
+        <button class="icon-button" data-action="home" aria-label="Return to main menu">MENU</button>
+        <div><p class="eyebrow">NEW GAME</p><h2 id="role-title">Choose a historical role</h2></div>
+        <span class="chapter-count">3 ROUTES</span>
+      </header>
+      <div class="role-grid" id="role-grid"></div>
+      <aside class="role-dossier" id="role-dossier" hidden>
+        <button class="dossier-close" id="close-dossier" aria-label="Close role details">×</button>
+        <p class="dossier-date" id="dossier-date"></p>
+        <h3 id="dossier-name"></h3>
+        <p class="dossier-title" id="dossier-title"></p>
+        <p id="dossier-fact"></p>
+        <ol id="dossier-stages"></ol>
+        <button class="game-button" id="start-route">Start this route</button>
+      </aside>
+    </section>
+
+    <section class="screen route-screen" id="route-screen" aria-labelledby="route-title">
+      <div class="screen-bg archive-dim" aria-hidden="true"></div>
+      <header class="screen-header">
+        <button class="icon-button" data-action="home">MENU</button>
+        <div><p class="eyebrow" id="route-role"></p><h2 id="route-title">Task route</h2></div>
+        <button class="icon-button" id="change-role">CHANGE ROLE</button>
+      </header>
+      <div class="route-layout">
+        <aside class="route-portrait">
+          <div class="portrait-crop" id="route-portrait"></div>
+          <p id="route-goal"></p>
+        </aside>
+        <div class="route-map" id="route-map"></div>
+      </div>
+    </section>
+
+    <section class="screen level-screen" id="level-screen" aria-labelledby="level-title">
+      <header class="hud">
+        <button class="icon-button" id="exit-level">TASK MAP</button>
+        <div class="hud-title"><span id="hud-stage"></span><h2 id="level-title"></h2></div>
+        <div class="hud-progress"><span id="hud-progress-label"></span><i><b id="hud-progress-bar"></b></i></div>
+      </header>
+      <div class="level-body" id="level-body"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="screen ending-screen" id="ending-screen" aria-labelledby="ending-title">
+      <div class="screen-bg palace-dim" aria-hidden="true"></div>
+      <div class="ending-card">
+        <p class="eyebrow" id="ending-date"></p>
+        <h2 id="ending-title"></h2>
+        <p id="ending-copy"></p>
+        <div class="ending-outputs" id="ending-outputs"></div>
+        <div class="ending-chain" id="ending-chain" hidden></div>
+        <button class="game-button" id="ending-menu">Return to main menu</button>
+      </div>
+    </section>
+
+    <div class="modal briefing-modal" id="briefing-modal" hidden>
+      <div class="modal-card briefing-card">
+        <p class="eyebrow" id="briefing-date">HISTORICAL CONTEXT</p>
+        <h2 id="briefing-title"></h2>
+        <p id="briefing-copy"></p>
+        <p class="simulation-note"><b>Historical simulation</b> — the character and general responsibility are documented; the individual task is an interactive reconstruction grounded in that responsibility.</p>
+        <button class="game-button" id="begin-simulation">Begin task</button>
+      </div>
+    </div>
+
+    <div class="modal" id="victory-modal" hidden>
+      <div class="modal-card">
+        <p class="eyebrow">TASK COMPLETE</p>
+        <h2 id="victory-title"></h2>
+        <p id="victory-output"></p>
+        <div class="modal-actions">
+          <button class="game-button secondary" id="victory-map">Task map</button>
+          <button class="game-button" id="victory-next">Next task</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="game-menu" aria-labelledby="game-menu-title">
+    <button class="dialog-close" id="close-game-menu" aria-label="Close game menu">×</button>
+    <p class="eyebrow">NIHON SHOKI</p>
+    <h2 id="game-menu-title">Game menu</h2>
+    <nav class="pause-menu" aria-label="Game navigation">
+      <button class="game-button" id="menu-resume">Return to game</button>
+      <button class="game-button secondary" id="menu-task-map">Task map</button>
+      <button class="game-button secondary" id="menu-change-role">Change role</button>
+      <button class="game-button secondary" id="menu-main">Main menu</button>
+      <button class="game-button secondary" id="menu-sound" aria-pressed="true">Sound: on</button>
+      <button class="game-button secondary" id="menu-sources">Sources &amp; controls</button>
+    </nav>
+  </dialog>
+
+  <dialog id="sources-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
+    <p class="eyebrow">SOURCES & CONTROLS</p>
+    <h2>Historically documented roles, simulated tasks</h2>
+    <p>The roles and general responsibilities of Nakatomi no Ōshima (681), Ki no Kiyohito (714), and Prince Toneri (720) are documented. Each mini-game is a historically grounded simulation designed from those responsibilities.</p>
+    <ul>
+      <li><b>Scroll-world chronology:</b> Jitō’s era ends the narrated reigns; compilation ends in 720. <a href="https://www.archives.go.jp/exhibition/digital/rekishitomonogatari/contents/02.html" target="_blank" rel="noopener noreferrer">National Archives of Japan</a>. The Asuka Kiyomihara administrative code was promulgated in 689; the Taihō code followed in 701. <a href="https://www.pref.nara.lg.jp/n002/57544.html" target="_blank" rel="noopener noreferrer">Nara Prefecture</a>.</li>
+      <li><b>Mouse or touch:</b> unroll scrolls, trace words, explore the archive, collate sources, draw lineage links and rotate chronological wheels. In Task 8, speak to the attendant, bow with your tablet, present the chest, receive the decree and enter the archive.</li>
+      <li><b>Task 8 · the presentation:</b> the <i>Shoku Nihongi</i>, Yōrō 4, fifth month, day kiyū (720), records Prince Toneri’s presentation of thirty volumes of annals and one genealogy. The memorial, imperial response, supervisory seal, rewards and archive ritual are game dramatizations; their wording and enactment are not recorded by this entry. The five-stage continuous scroll is a learning aid carried over from Task 7. <a href="https://kameyamarekihaku.jp/content/35kikaku/zuroku/corner1.html" target="_blank" rel="noopener noreferrer">Source and volume count · Kameyama City Historical Museum</a>.</li>
+      <li><b>Keyboard:</b> press Escape to return to the task map. Drag-and-drop tasks also support click-to-pick and click-to-place.</li>
+      <li><a href="https://kameyamarekihaku.jp/content/35kikaku/zuroku/corner1.html" target="_blank" rel="noopener noreferrer">Compilation records · Kameyama City Historical Museum</a></li>
+      <li><a href="https://imagedb.narahaku.go.jp/002875-000-000.html" target="_blank" rel="noopener noreferrer">Tanaka manuscript fragment · Nara National Museum</a></li>
+      <li><a href="https://d-museum.kokugakuin.ac.jp/eos/detail/id=9403" target="_blank" rel="noopener noreferrer">Hohodemi · Kokugakuin University Digital Museum</a></li>
+      <li><a href="https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9134" target="_blank" rel="noopener noreferrer">Ugayafukiaezu · Kokugakuin University Digital Museum</a></li>
+    </ul>
+  </dialog>
+</body>
+</html>

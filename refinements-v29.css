@@ -1,0 +1,47 @@
+@font-face{font-family:"Opening Brush Kai";src:url("assets/opening-brush-kai.woff") format("woff");font-display:block}
+/* Use exactly the same illustrated plaque as New Game and the home menu. */
+#opening-cinematic #opening-start{min-width:260px;min-height:64px;padding:15px 30px!important;border:0;border-radius:0;background:transparent url('assets/menu-plaque.svg') center/100% 100% no-repeat;color:#315646;box-shadow:none;clip-path:none;text-align:center;font:23px var(--sans)!important;letter-spacing:.025em;transition:filter .2s}
+#opening-cinematic #opening-start:hover,#opening-cinematic #opening-start:focus-visible{background:transparent url('assets/menu-plaque.svg') center/100% 100% no-repeat;color:#234536;filter:brightness(1.06)}
+/* Names are separate overlays; the supplied artwork remains untouched. */
+.opening-name{position:absolute;left:39%;top:30%;display:flex;align-items:flex-start;gap:11px;color:#253f38;opacity:0;pointer-events:none;text-shadow:0 1px 1px #f9e8b799}
+.opening-name.right{left:auto;right:35%;top:32%;flex-direction:row-reverse}
+.opening-name b{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.12em;font:clamp(21px,3.2vw,49px)/1.2 'FZOuYangXunKaiShuJF','方正欧阳询楷书 简繁','Opening Brush Kai','Court Kai',KaiTi,serif;white-space:nowrap;font-weight:400}
+.opening-name small{writing-mode:horizontal-tb;font:clamp(12px,1.2vw,18px)/1.4 Georgia,serif;max-width:105px;margin-top:8px;padding:4px 7px;background:#f6edcdba;border-radius:2px;text-shadow:none;color:#24473e}
+/* Step locks retain visible context and catch attempts at the wrong station. */
+.jimmu-desk [data-step-locked="true"]{opacity:.56;cursor:not-allowed}
+.jimmu-desk [data-step-locked="true"] *{cursor:not-allowed!important}
+.jimmu-desk input:disabled{color:#5a6046;-webkit-text-fill-color:#5a6046;opacity:1}
+.game-board:has(.jimmu-desk){overflow-y:auto;overflow-x:hidden}
+.jimmu-desk{grid-template-columns:280px minmax(0,1fr);grid-template-rows:180px minmax(220px,1fr) 170px;gap:16px 24px;padding:98px 24px 18px;min-height:720px;height:calc(100dvh - 86px)}
+.jimmu-desk .chronology-paper{padding:10px 18px}.jimmu-desk .chronology-paper>h3{font-size:22px;margin:0 0 4px}.jimmu-desk .chronology-paper>p{font-size:16px;line-height:1.25;margin:0 0 8px}.jimmu-desk .chronology-paper>small{margin-top:6px;line-height:1.2}
+.jimmu-desk .reasoning-clues{gap:18px}.jimmu-desk .chronology-slip,.jimmu-desk .premise-slot,.jimmu-desk .premise-slot .chronology-slip{min-height:74px}.jimmu-desk .chronology-slip{padding:7px 9px}
+.jimmu-desk .jimmu-block-bank{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:80px 82px;gap:8px 10px;align-content:start;margin:0}
+.jimmu-desk .jimmu-block:hover::after{content:none!important;display:none!important}
+.jimmu-desk .jimmu-block-bank .jimmu-block:not(.date-writing-slip){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 6px;min-height:0;overflow:visible}
+.jimmu-desk .jimmu-block-bank .phrase-zh{display:block;font:22px/1.2 var(--kai)}
+.jimmu-desk .jimmu-block-bank .phrase-en{display:block;position:static;transform:none;width:auto;max-width:100%;margin:0;color:#405443;font:14px/1.25 var(--sans);white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;writing-mode:horizontal-tb}
+.jimmu-desk .jimmu-block-bank .date-writing-slip{width:min(490px,100%);padding:5px 12px}
+.jimmu-desk .date-writing-slip label{font-size:21px;line-height:1.15}.jimmu-desk #date-slip-status{font-size:13px;margin:3px 0 0}
+.jimmu-desk .vertical-slots .jimmu-block>.phrase-zh{writing-mode:vertical-rl;font:24px/1.5 var(--kai)}
+.jimmu-desk .vertical-slots .jimmu-block>.phrase-en{display:none}
+#toast{max-width:min(720px,calc(100vw - 40px));box-sizing:border-box;white-space:normal;line-height:1.45;overflow-wrap:break-word}
+/* Both ceremonial documents open as mounted handscrolls. */
+.court-document{padding:30px 24px}
+.court-document-scroll{position:relative;width:min(900px,94%);max-height:calc(100dvh - 160px);animation:ceremony-document-unroll .65s cubic-bezier(.22,.65,.3,1) both}
+.court-document-scroll .court-document-paper{width:auto;box-sizing:border-box;max-height:calc(100dvh - 175px);margin:0 17px;padding:24px 34px;border-block:8px solid #698064;border-inline:0;background:#f1e2b6 url('assets/fiber.webp');box-shadow:inset 12px 0 20px #646c3320,inset -12px 0 20px #646c3320,0 14px 45px #10251d66;overflow-y:auto;overflow-x:hidden}
+.court-document-roller{position:absolute;z-index:2;top:-9px;bottom:-9px;width:28px;border-radius:9px;background:linear-gradient(90deg,#1b4034 0 15%,#52785d 24% 42%,#315843 58% 80%,#183b30 90%);box-shadow:2px 5px 5px #17342766}
+.court-document-roller.left{left:0}.court-document-roller.right{right:0}
+.court-document-roller::before,.court-document-roller::after{content:'';position:absolute;left:-5px;right:-5px;height:11px;border-radius:50%;background:#264c3d;border:1px solid #8d9b71}.court-document-roller::before{top:0}.court-document-roller::after{bottom:0}
+@keyframes ceremony-document-unroll{from{clip-path:inset(-15px 48% -15px 48%)}to{clip-path:inset(-20px -20px -20px -20px)}}
+/* A small travel marker at the archive doorway, matching archive exploration. */
+.court-ceremony .court-archive-entry{right:7%;top:44%;width:70px;height:74px;padding:0;background:transparent!important;border:0;border-radius:0;box-shadow:none;opacity:.72;animation:court-appear .6s}
+.court-archive-entry svg{display:block;width:46px;height:46px;margin:0 auto;rotate:180deg;overflow:visible}.court-archive-entry path{fill:#183c32;stroke:#fff6de;stroke-width:3;stroke-linejoin:round}
+.court-archive-entry span,.court-archive-entry small{display:block;font:14px/1.2 var(--serif);white-space:nowrap;background:#173f35c9;color:#fff0ce;padding:3px 5px;border-radius:3px;text-shadow:none}.court-archive-entry small{font-size:12px;margin-top:2px}
+.court-ceremony .court-archive-entry:hover,.court-ceremony .court-archive-entry:focus-visible{opacity:1;filter:drop-shadow(0 0 6px #f4d9a4);background:transparent!important}
+@media(max-width:1000px){.jimmu-desk{grid-template-columns:260px minmax(0,1fr);grid-template-rows:210px 255px 250px;min-height:880px;height:auto;gap:18px}.jimmu-desk .jimmu-block-bank{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:80px 76px 76px}.jimmu-desk .chronology-paper>p{font-size:15px}.opening-name{left:40%}.opening-name.right{right:35%}}
+@media(max-width:650px){.jimmu-desk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 370px 310px 254px;min-height:1400px;padding:126px 18px 24px}.jimmu-desk .chronology-paper{grid-column:1;grid-row:1;padding:15px}.jimmu-desk .calendar-on-desk{grid-column:1;grid-row:2}.jimmu-desk .vertical-page{grid-column:1;grid-row:3}.jimmu-desk .jimmu-block-bank{grid-column:1;grid-row:4}.reasoning-clues{grid-template-columns:1fr}.court-document-scroll{width:100%;max-height:calc(100dvh - 150px)}.court-document-scroll .court-document-paper{padding:18px 20px;max-height:calc(100dvh - 170px)}.court-document-scroll .court-document-en{font-size:18px}.court-document-scroll .court-document-zh{font-size:16px}.court-ceremony .court-archive-entry{right:5%}.opening-name{gap:3px;left:39%}.opening-name.right{right:34%}.opening-name small{font-size:10px;max-width:68px;padding:2px 3px}.opening-name b{font-size:clamp(13px,3.1vw,21px)}}
+@media(prefers-reduced-motion:reduce){.court-document-scroll{animation:none}}
+.opening-name b{font-family:'FZOuYangXunKaiShuJF','方正欧阳询楷书 简繁','Opening Brush Kai','Court Kai',KaiTi,serif!important}
+
+#ending-outputs:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:650px){#ending-outputs:has(>div:nth-child(2):last-child){grid-template-columns:1fr}}
